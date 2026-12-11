@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COPA FRANÇA | Free Fire</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ff7000;--black:#080808;--panel:#131313;--border:#2b2b2b;--white:#fff;--gray:#9a9a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font-family:Inter,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{height:76px;background:#090909;border-bottom:1px solid #2b2b2b;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:100}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:0;background:none;color:#aaa;padding:12px;font-size:12px;font-weight:800}
+nav button:hover,nav button.selected{color:var(--orange)}
+nav .nav-cta{background:var(--orange);color:white;border-radius:6px;padding:12px 18px}
+.page{display:none;min-height:75vh}
+.page.active{display:block;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.container{max-width:1160px;margin:auto;padding:65px 25px}
+.hero{min-height:650px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 50%,rgba(255,112,0,.22),transparent 45%),linear-gradient(110deg,#090909 40%,#1a0e05)}
+.hero-content{position:relative;z-index:2;max-width:750px;padding:75px 8%}
+.eyebrow{color:var(--orange);letter-spacing:4px;font-weight:800;font-size:12px;margin-bottom:20px}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(75px,12vw,140px);line-height:.85;font-weight:900;letter-spacing:-3px}
+.hero h1 span{color:var(--orange)}
+.hero h2{font-size:19px;margin:28px 0 12px}
+.hero p{color:#b5b5b5;line-height:1.8;max-width:540px;font-size:14px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.primary,.secondary{padding:16px 24px;border-radius:6px;font-weight:800;font-size:12px;letter-spacing:1px}
+.primary{border:1px solid var(--orange);background:var(--orange);color:white}
+.secondary{border:1px solid #454545;background:transparent;color:white}
+.primary:hover{background:#d95e00}
+.secondary:hover{border-color:var(--orange)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:55px;max-width:650px}
+.stat{border-left:2px solid var(--orange);padding:10px 15px}
+.stat strong{font-family:'Barlow Condensed',sans-serif;font-size:34px;display:block}
+.stat span{color:#8a8a8a;font-size:10px;letter-spacing:1px;font-weight:700}
+.section-tag{color:var(--orange);font-size:11px;letter-spacing:3px;font-weight:800;margin-bottom:12px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:52px;text-transform:uppercase;margin-bottom:12px}
+.section-desc{color:var(--gray);font-size:13px;line-height:1.8}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:25px}
+.card h3{font-family:'Barlow Condensed',sans-serif;font-size:25px;margin-bottom:16px}
+.rule{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #2b2b2b;font-size:13px;color:#d0d0d0;line-height:1.6}
+.rule:last-child{border:0}
+.rule b{color:var(--orange)}
+.time{font-family:'Barlow Condensed',sans-serif;font-size:42px;color:var(--orange);margin:10px 0}
+.form-group{margin:18px 0}
+.form-group label{display:block;color:#aaa;font-size:11px;font-weight:800;margin-bottom:9px;letter-spacing:1px}
+input,select{width:100%;padding:15px;background:#090909;border:1px solid #333;border-radius:6px;color:white;outline:none}
+input:focus,select:focus{border-color:var(--orange)}
+.form-card{max-width:600px;margin:30px auto}
+.notice{background:rgba(255,112,0,.08);border:1px solid rgba(255,112,0,.3);padding:17px;border-radius:6px;color:#ddd;font-size:12px;line-height:1.7;margin-top:20px}
+.ranking-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.live{color:#4ade80;font-size:11px;font-weight:800;letter-spacing:1px}
+.ranking-box{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--panel)}
+.ranking-table{width:100%;border-collapse:collapse}
+.ranking-table th{background:#1c1c1c;color:#999;font-size:10px;letter-spacing:1px;padding:18px 12px;text-align:center}
+.ranking-table td{padding:17px 12px;border-top:1px solid #2b2b2b;text-align:center;font-size:13px;font-weight:700}
+.ranking-table tr:hover td{background:#221407}
+.ranking-table td:nth-child(2){text-align:left;font-weight:800}
+.position{color:var(--orange);font-family:'Barlow Condensed',sans-serif;font-size:22px!important}
+.team-name{color:white}
+.empty-team{color:#6a6a6a;font-weight:500!important}
+.score{color:#eee}
+.ranking-note{padding:17px;font-size:11px;color:#8a8a8a;border-top:1px solid var(--border)}
+.staff-box{max-width:800px;margin:30px auto}
+footer{background:#090909;border-top:1px solid #2b2b2b;text-align:center;padding:35px 20px}
+footer strong{font-family:'Barlow Condensed',sans-serif;font-size:28px}
+footer span{color:var(--orange)}
+footer p{color:#777;font-size:11px;margin-top:8px}
+#message{margin-top:15px;font-size:13px;color:#fca5a5}
+.btn-whats{display:block;text-align:center;text-decoration:none;background:#25D366!important;border-color:#25D366!important;padding:16px!important;font-size:14px!important}
+.prize-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #2b2b2b}
+.prize-row:last-child{border:0}
+.prize-row strong{font-family:'Barlow Condensed',sans-serif;font-size:28px;color:var(--orange)}
+.editable{cursor:text;outline:none;border-bottom:1px dashed transparent;padding:4px 6px;border-radius:4px}
+.editable:hover{border-bottom-color:var(--orange);background:#1e1e1e}
+.editable:focus{background:#1e1e1e;border-bottom-color:var(--orange)}
+.btn-small{padding:8px 12px;font-size:11px;border-radius:5px}
+.btn-del{background:#ed172c!important;border-color:#ed172c!important}
+.btn-ok{background:#16A36A!important;border-color:#16A36A!important}
+.btn-pend{background:#ff7000!important;border-color:#ff7000!important}
+.hint{font-size:12px;color:#888;margin-top:10px;text-align:center}
+@media(max-width:750px){header{height:auto;padding:16px;flex-direction:column}nav{width:100%;justify-content:center;flex-wrap:wrap}nav button{padding:9px;font-size:10px}.hero{min-height:600px}.hero-content{padding:55px 25px}.info-grid{grid-template-columns:1fr}.section-title{font-size:42px}.ranking-table th,.ranking-table td{padding:14px 8px;font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="logo">COPA <span>FRANÇA</span></div><nav><button class="selected" onclick="showPage('inicio',this)">BEM-VINDOS</button><button onclick="showPage('info',this)">INFORMAÇÕES</button><button class="nav-cta" onclick="showPage('inscricao',this)">INSCRIÇÃO</button><button onclick="showPage('ranking',this)">TABELA</button><button onclick="showPage('staff',this)">STAFF</button></nav></header>
+
+<section id="inicio" class="page active"><div class="hero"><div class="hero-content"><div class="eyebrow">CAMPEONATO OFICIAL • FREE FIRE</div><h1>COPA <span>FRANÇA</span></h1><h2>BEM-VINDOS À COPA FRANÇA!</h2><p>Uma fase. Seis quedas. Um único campeão.<br>Entre na disputa, lute pelo seu squad e conquiste o topo.</p><div class="actions"><button class="primary" onclick="showPage('inscricao')">GARANTIR MINHA VAGA →</button><button class="secondary" onclick="showPage('ranking')">VER TABELA</button></div><div class="stats"><div class="stat"><strong>12</strong><span>EQUIPES</span></div><div class="stat"><strong>06</strong><span>QUEDAS</span></div><div class="stat"><strong>01</strong><span>CAMPEÃO</span></div></div></div></div></section>
+
+<section id="info" class="page"><div class="container"><div class="section-tag">REGULAMENTO OFICIAL</div><h2 class="section-title">INFORMAÇÕES DA COPA</h2><p class="section-desc">Conheça as regras e orientações antes de entrar na disputa.</p>
+<div class="info-grid">
+<div class="card"><h3>REGRAS DO CAMPEONATO</h3><div class="rule"><b>01</b> Campeonato com 6 quedas.</div><div class="rule"><b>02</b> Proibido utilizar hacks ou scripts.</div><div class="rule"><b>03</b> Proibido utilizar ferramentas externas que ofereçam vantagens injustas.</div><div class="rule"><b>04</b> Não será permitido utilizar o chat.</div><div class="rule"><b>05</b> Não entrar todos juntos na sala. Sigam as orientações da Staff.</div><div class="rule"><b>06</b> Respeitar todas as orientações da organização.</div><div class="rule"><b>07</b> Nomes de times podem se repetir. Cada inscrição é uma vaga diferente.</div></div>
+<div class="card"><h3>HORÁRIOS OFICIAIS</h3><p class="section-desc">HORÁRIO DO CAMPEONATO</p><div class="time">00:00</div><hr style="border-color:#2b2b2b;margin:20px 0"><p class="section-desc">CRIAÇÃO DA SALA</p><div class="time">00:00</div><div class="notice">Os participantes deverão acompanhar as instruções da organização para evitar atrasos.</div></div>
+<div class="card"><h3>💰 INSCRIÇÃO</h3><p class="section-desc">Valor por equipe para participar da copa.</p><div class="time">R$ 8,00</div><p style="font-size:13px;color:#c5c5ca;line-height:1.6">Pagamento via Pix direto com a organização pelo WhatsApp. A vaga só é garantida após a confirmação do pagamento.</p></div>
+<div class="card"><h3>🏆 PREMIAÇÃO</h3><div class="prize-row"><span style="font-size:13px;color:#c5c5ca">🥇 TOP 1 - CAMPEÃO</span><strong>R$ 50</strong></div><div class="prize-row"><span style="font-size:13px;color:#c5c5ca">🥈 TOP 2 - VICE-CAMPEÃO</span><strong>R$ 20</strong></div><p class="section-desc" style="margin-top:14px">Premiação paga após o fim das 6 quedas e conferência dos resultados.</p></div>
+</div></div></section>
+
+<section id="inscricao" class="page"><div class="container"><div class="section-tag">GARANTA SUA VAGA</div><h2 class="section-title">INSCRIÇÃO OFICIAL</h2><p class="section-desc">Preencha os dados da sua equipe. Inscrição: <strong style="color:white">R$ 8,00</strong> por equipe.</p>
+<div class="card form-card">
+<div class="form-group"><label>NOME DO TIME</label><input id="teamName" placeholder="Digite o nome do time"></div>
+<div class="form-group"><label>NOME E SOBRENOME DO PAGANTE</label><input id="payerName" placeholder="Nome e sobrenome do pagante"></div>
+<button class="primary" style="width:100%" onclick="prepararInscricao()">CONTINUAR →</button>
+<div id="message"></div>
+<div id="garantirBox" style="display:none;margin-top:20px">
+<div class="notice">Time: <strong id="resumoTime" style="color:white"></strong><br>Pagante: <strong id="resumoPagante" style="color:white"></strong></div>
+<a id="btnGarantir" class="primary btn-whats" href="#" target="_blank" style="margin-top:14px">💬 GARANTIR ACESSO</a>
+</div>
+</div></div></section>
+
+<section id="ranking" class="page"><div class="container"><div class="ranking-head"><div><div class="section-tag">RESULTADOS OFICIAIS</div><h2 class="section-title">TABELA - 12 TIMES</h2><p class="section-desc">Acompanhe a disputa pelas 12 posições da COPA FRANÇA.</p></div><div class="live">ATUALIZAÇÃO EM TEMPO REAL</div></div><div class="ranking-box"><table class="ranking-table"><thead><tr><th>POS.</th><th style="text-align:left">EQUIPE</th><th>PTS</th><th>KILLS</th><th>B!</th></tr></thead><tbody id="rankingBody"><tr><td colspan="5">Carregando tabela...</td></tr></tbody></table><div class="ranking-note">PTS = Pontos • KILLS = Eliminações • B! = Booyahs</div></div></div></section>
+
+<section id="staff" class="page"><div class="container">
+<div id="loginBox" class="staff-box">
+<div class="section-tag">ACESSO RESTRITO</div>
+<h2 class="section-title">ENTRAR NA CONTA</h2>
+<div class="card">
+<div class="form-group"><label>EMAIL</label><input id="email" type="email" placeholder="Seu email"></div>
+<div class="form-group"><label>SENHA</label><input id="password" type="password" placeholder="Sua senha"></div>
+<button class="primary" style="width:100%" onclick="login()">ENTRAR</button>
+<div id="loginMsg" style="margin-top:12px;font-size:13px;color:#fca5a5"></div>
+<p style="font-size:12px;color:#888;margin-top:14px">Use qualquer email criado no Firebase Authentication. Sem trava de admin.</p>
+</div>
+</div>
+
+<div id="adminPanel" style="display:none">
+<div class="section-tag">PAINEL STAFF</div>
+<h2 class="section-title">TABELA - EDITAR</h2>
+<p class="section-desc">Clique em cima do nome do time, pagante, pontos, kills ou booyahs para editar. Já salva sozinho e aparece na tabela pública.</p>
+<div class="card" style="margin-top:20px">
+<h3>ADICIONAR TIME</h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<input id="staffTeamName" placeholder="Nome do time" style="flex:1;min-width:160px">
+<input id="staffPayerName" placeholder="Nome do pagante" style="flex:1;min-width:160px">
+<button class="primary" onclick="adicionarTimeStaff()">+ ADICIONAR</button>
+</div>
+<div id="staffAddMsg" style="margin-top:10px;font-size:13px"></div>
+</div>
+<div class="ranking-box" style="margin-top:20px">
+<table class="ranking-table"><thead><tr><th>POS.</th><th style="text-align:left">TIME</th><th>PAGANTE</th><th>PTS</th><th>KILLS</th><th>B!</th><th>STATUS</th><th>AÇÃO</th></tr></thead><tbody id="staffBody"><tr><td colspan="8">Carregando...</td></tr></tbody></table>
+</div>
+<p class="hint">👆 Clique em qualquer nome ou número para editar. Pode repetir o nome do time.</p>
+<button class="secondary" onclick="logout()" style="margin-top:20px">SAIR DA CONTA</button>
+</div>
+</div></section>
+
+<footer><strong>COPA <span>FRANÇA</span></strong><p>UMA FASE. SEIS QUEDAS. UM ÚNICO CAMPEÃO.</p><p>© COPA FRANÇA — TODOS OS DIREITOS RESERVADOS.</p></footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getDatabase,ref,onValue,runTransaction,update,get,push,set,remove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+import { getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+const firebaseConfig = { apiKey:"AIzaSyAzRwK5arxRACxb6MDkOATh7tjY3UJ7ako", authDomain:"franca-187c9.firebaseapp.com", databaseURL:"https://franca-187c9-default-rtdb.firebaseio.com", projectId:"franca-187c9", storageBucket:"franca-187c9.firebasestorage.app", messagingSenderId:"656792792920", appId:"1:656792792920:web:5f5d49fe95e434547a3f2d", measurementId:"G-W91DCM8YEY" };
+const app=initializeApp(firebaseConfig); const db=getDatabase(app); const auth=getAuth(app);
+const WHATSAPP_NUMBER="5521990851983";
+let staff=false;
+window.showPage=function(id,button){ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active")); document.getElementById(id).classList.add("active"); document.querySelectorAll("nav button").forEach(b=>b.classList.remove("selected")); if(button) button.classList.add("selected"); };
+function normalize(v){ return v.trim().replace(/\s+/g," "); }
+function createCell(row,value,className=""){ const td=document.createElement("td"); td.textContent=value; if(className) td.className=className; row.appendChild(td); }
+function validPayer(name){ return /^[\p{L}]+(?:[ '-][\p{L}]+)+$/u.test(name); }
+window.prepararInscricao=async function(){
+  const team=normalize(document.getElementById("teamName").value);
+  const payer=normalize(document.getElementById("payerName").value);
+  const message=document.getElementById("message");
+  if(!team || !validPayer(payer)){ message.textContent="Informe o nome do time e nome e sobrenome do pagante."; return; }
+  try{
+    const result=await runTransaction(ref(db,"equipes"),current=>{
+      current=current||{};
+      const occupied=Object.values(current).filter(t=> t && (t.status==="confirmado" || t.status==="pendente")).length;
+      if(occupied>=12) return;
+      const id="team_"+crypto.randomUUID();
+      current[id]={ nome:team, pagante:payer, status:"pendente", pontos:0, kills:0, booyahs:0, criadoEm:Date.now() };
+      return current;
+    });
+    if(!result.committed){ message.textContent="Todas as 12 vagas estão reservadas."; document.getElementById("garantirBox").style.display="none"; return; }
+    message.style.color="#4ade80"; message.textContent="Dados salvos! Agora clique em GARANTIR ACESSO.";
+    document.getElementById("resumoTime").textContent=team; document.getElementById("resumoPagante").textContent=payer;
+    document.getElementById("garantirBox").style.display="block";
+    const mensagem=`quero vaga na copa frança - Time: ${team} - Pagante: ${payer}`;
+    document.getElementById("btnGarantir").href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
+  }catch(e){ console.error(e); message.textContent="Erro ao cadastrar. Confira as regras do Firebase."; }
+};
+onValue(ref(db,"equipes"),snapshot=>{
+  const data=snapshot.val()||{};
+  const teams=Object.entries(data).filter(([id,t])=>t && t.status==="confirmado").map(([id,t])=>({id,...t})).sort((a,b)=> Number(b.pontos||0)-Number(a.pontos||0) || Number(b.kills||0)-Number(a.kills||0) || Number(b.booyahs||0)-Number(a.booyahs||0));
+  const body=document.getElementById("rankingBody"); body.replaceChildren();
+  for(let i=0;i<12;i++){ const team=teams[i]; const tr=document.createElement("tr"); createCell(tr,String(i+1).padStart(2,"0"),"position"); if(team){ createCell(tr,team.nome,"team-name"); createCell(tr,team.pontos||0,"score"); createCell(tr,team.kills||0,"score"); createCell(tr,team.booyahs||0,"score"); }else{ createCell(tr,"AGUARDANDO EQUIPE","empty-team"); createCell(tr,"—","score"); createCell(tr,"—","score"); createCell(tr,"—","score"); } body.appendChild(tr); }
+});
+window.login=async function(){
+  try{
+    const email=document.getElementById("email").value.trim();
+    const password=document.getElementById("password").value;
+    if(!email || !password){ document.getElementById("loginMsg").textContent="Digite email e senha."; return; }
+    document.getElementById("loginMsg").textContent="Entrando...";
+    await signInWithEmailAndPassword(auth,email,password);
+    document.getElementById("loginMsg").textContent="";
+  }catch(e){
+    console.error(e);
+    if(e.code==="auth/invalid-credential" || e.code==="auth/wrong-password" || e.code==="auth/user-not-found") document.getElementById("loginMsg").textContent="E-mail ou senha inválidos. Confira no Firebase > Authentication.";
+    else if(e.code==="auth/invalid-email") document.getElementById("loginMsg").textContent="Email inválido.";
+    else if(e.code==="auth/too-many-requests") document.getElementById("loginMsg").textContent="Muitas tentativas. Aguarde um pouco.";
+    else document.getElementById("loginMsg").textContent="Erro ao entrar: "+e.message;
+  }
+};
+// CORRIGIDO - SEM TRAVA DE ADMINS - QUALQUER USUÁRIO LOGADO ENTRA
+onAuthStateChanged(auth,async user=>{
+  staff=false;
+  document.getElementById("adminPanel").style.display="none";
+  document.getElementById("loginBox").style.display="block";
+  if(!user) return;
+  staff=true;
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("adminPanel").style.display="block";
+  loadStaffTable();
+});
+window.adicionarTimeStaff=async function(){
+  if(!staff) return;
+  const team=normalize(document.getElementById("staffTeamName").value);
+  const payer=normalize(document.getElementById("staffPayerName").value);
+  const msg=document.getElementById("staffAddMsg");
+  if(!team || !payer){ msg.style.color="#fca5a5"; msg.textContent="Informe o nome do time e do pagante."; return; }
+  const newRef=push(ref(db,"equipes"));
+  await set(newRef,{ nome:team, pagante:payer, status:"confirmado", pontos:0, kills:0, booyahs:0, criadoEm:Date.now(), confirmadoEm:Date.now() });
+  msg.style.color="#4ade80"; msg.textContent=`Time ${team} adicionado!`;
+  document.getElementById("staffTeamName").value=""; document.getElementById("staffPayerName").value="";
+};
+function makeEditable(td, id, field, isNumber){
+  td.contentEditable=true;
+  td.classList.add("editable");
+  td.addEventListener("blur", async ()=>{
+    let val=td.textContent.trim();
+    if(isNumber){ val=parseInt(val)||0; td.textContent=val; await update(ref(db,"equipes/"+id),{ [field]:val }); }
+    else { if(!val){ td.textContent="—"; return; } await update(ref(db,"equipes/"+id),{ [field]:val }); }
+  });
+  td.addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); td.blur(); } });
+}
+function loadStaffTable(){
+  if(!staff) return;
+  onValue(ref(db,"equipes"), snapshot=>{
+    if(!staff) return;
+    const data=snapshot.val()||{};
+    const teams=Object.entries(data).map(([id,t])=>({id,...t})).sort((a,b)=> (b.criadoEm||0)-(a.criadoEm||0));
+    const body=document.getElementById("staffBody");
+    body.replaceChildren();
+    if(teams.length===0){ body.innerHTML='<tr><td colspan="8">Nenhum time ainda. Adicione acima.</td></tr>'; return; }
+    teams.forEach((t, idx)=>{
+      const tr=document.createElement("tr");
+      createCell(tr, String(idx+1).padStart(2,"0"), "position");
+      const tdNome=document.createElement("td"); tdNome.textContent=t.nome||"—"; tdNome.style.textAlign="left"; makeEditable(tdNome, t.id, "nome", false); tr.appendChild(tdNome);
+      const tdPag=document.createElement("td"); tdPag.textContent=t.pagante||"—"; makeEditable(tdPag, t.id, "pagante", false); tr.appendChild(tdPag);
+      const tdPts=document.createElement("td"); tdPts.textContent=t.pontos||0; makeEditable(tdPts, t.id, "pontos", true); tr.appendChild(tdPts);
+      const tdKills=document.createElement("td"); tdKills.textContent=t.kills||0; makeEditable(tdKills, t.id, "kills", true); tr.appendChild(tdKills);
+      const tdBoo=document.createElement("td"); tdBoo.textContent=t.booyahs||0; makeEditable(tdBoo, t.id, "booyahs", true); tr.appendChild(tdBoo);
+      const tdStatus=document.createElement("td");
+      const btnStatus=document.createElement("button");
+      btnStatus.className="primary btn-small "+(t.status==="confirmado"?"btn-ok":"btn-pend");
+      btnStatus.textContent=t.status==="confirmado"?"✅ CONFIRMADO":"⏳ PENDENTE";
+      btnStatus.onclick=async()=>{ const novo=t.status==="confirmado"?"pendente":"confirmado"; await update(ref(db,"equipes/"+t.id),{ status:novo }); };
+      tdStatus.appendChild(btnStatus); tr.appendChild(tdStatus);
+      const tdAcao=document.createElement("td");
+      const btnDel=document.createElement("button"); btnDel.className="primary btn-small btn-del"; btnDel.textContent="EXCLUIR";
+      btnDel.onclick=async()=>{ if(!confirm("Excluir "+t.nome+"?"))return; await remove(ref(db,"equipes/"+t.id)); };
+      tdAcao.appendChild(btnDel); tr.appendChild(tdAcao);
+      body.appendChild(tr);
+    });
+  });
+}
+window.logout=async function(){ await signOut(auth); showPage("inicio"); };
+</script>
+</body>
+</html>
